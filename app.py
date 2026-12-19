@@ -32,6 +32,9 @@ if "historial_salud" not in st.session_state:
 if "proyectos" not in st.session_state:
     st.session_state.proyectos = []
 
+# Logo institucional en la barra lateral
+st.sidebar.image("DMC.png", use_container_width=True)
+
 # Navegación solicitada en el trabajo
 pagina = st.sidebar.selectbox(
     "Menú de navegación",
@@ -50,12 +53,8 @@ if pagina == "Home":
     st.subheader("Especialización en Python for Analytics")
     st.markdown("---")
 
-    # Logos institucional y de Python proporcionados por el estudiante
-    logo1, logo2 = st.columns([1, 2])
-    with logo1:
-        st.image("DMC.png", width=180)
-    with logo2:
-        st.image("Python_logo.png", width=300)
+    # Logo de Python en la presentación principal
+    st.image("Python_logo.png", width=300)
 
     st.markdown("---")
     col1, col2 = st.columns([2, 1])
