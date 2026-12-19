@@ -54,16 +54,20 @@ if pagina == "Home":
     st.markdown("---")
 
        # Logos en Home
-    col_logo1, col_logo2 = st.columns(2)
+    st.markdown("<br>", unsafe_allow_html=True)
 
-    with col_logo1:
-        st.image("Python_logo.png", width=250)
+    espacio1, logo_python, logo_win, espacio2 = st.columns(
+    [2, 1, 1, 2]
+    )
 
-    with col_logo2:
-        st.image("winchesters.png", width=180)
+    with logo_python:
+        st.image("Python_logo.png", width=150)
 
+    with logo_win:
+        st.image("winchesters.png", width=110)
 
     st.markdown("---")
+    
     col1, col2 = st.columns([2, 1])
     with col1:
         st.markdown("### Datos del estudiante")
