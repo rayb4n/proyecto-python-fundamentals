@@ -7,7 +7,7 @@ from libreria_clases_proyecto1 import ProyectoInversion
 
 st.set_page_config(
     page_title="Proyecto 1 | Python Fundamentals",
-    page_icon="🐍",
+    page_icon="winchesters.png",
     layout="wide"
 )
 
