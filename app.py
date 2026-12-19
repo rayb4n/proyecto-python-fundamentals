@@ -53,8 +53,15 @@ if pagina == "Home":
     st.subheader("Especialización en Python for Analytics")
     st.markdown("---")
 
-    # Logo de Python en la presentación principal
-    st.image("Python_logo.png", width=300)
+       # Logos en Home
+    col_logo1, col_logo2 = st.columns(2)
+
+    with col_logo1:
+        st.image("Python_logo.png", width=250)
+
+    with col_logo2:
+        st.image("winchesters.png", width=180)
+
 
     st.markdown("---")
     col1, col2 = st.columns([2, 1])
