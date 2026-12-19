@@ -33,7 +33,7 @@ if "proyectos" not in st.session_state:
     st.session_state.proyectos = []
 
 # Logo institucional en la barra lateral
-st.sidebar.image("DMC.png", use_container_width=True)
+st.sidebar.image("DMC.png", width=150)
 
 # Navegación solicitada en el trabajo
 pagina = st.sidebar.selectbox(
