@@ -194,8 +194,21 @@ elif pagina == "Ejercicio 2":
         ]
         st.markdown("### Productos registrados")
         st.dataframe(df_productos, use_container_width=True, hide_index=True)
-        st.metric("Valor total registrado", f"S/ {df_productos['Total (S/)'].sum():,.2f}")
 
+        st.metric(
+            "Valor total registrado",
+            f"S/ {df_productos['Total (S/)'].sum():,.2f}"
+        )
+
+        # EDITAR PRODUCTOS
+        st.markdown("### Editar producto")
+
+        indice = st.selectbox(
+            "Selecciona el producto que deseas editar",
+            range(len(datos["nombre"])),
+            format_func=lambda i: datos["nombre"][i],
+            key="seleccionar_producto_editar"
+        )
         if st.button("Limpiar productos"):
             st.session_state.productos = {
                 "nombre": np.array([], dtype=str),
