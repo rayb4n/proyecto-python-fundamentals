@@ -271,6 +271,7 @@ elif pagina == "Ejercicio 2":
         st.info("Todavía no hay productos registrados.")
 
 
+
 # =============================
 # EJERCICIO 3: SALUD - FUNCIÓN
 # =============================
@@ -282,42 +283,80 @@ elif pagina == "Ejercicio 3":
         "el Índice de Masa Corporal."
     )
 
-    with st.form("form_imc", clear_on_submit=True):
+    # Mantener el último resultado en la sesión
+    if "ultimo_resultado_imc" not in st.session_state:
+        st.session_state.ultimo_resultado_imc = None
+
+    with st.form("form_imc", clear_on_submit=False):
         nombre_paciente = st.text_input("Nombre del paciente")
+
         c1, c2 = st.columns(2)
-        peso = c1.number_input("Peso (kg)", min_value=0.1, value=70.0, step=0.5)
-        altura = c2.number_input("Altura (m)", min_value=0.1, value=1.70, step=0.01, format="%.2f")
+
+        peso = c1.number_input(
+            "Peso (kg)",
+            min_value=0.1,
+            value=70.0,
+            step=0.5
+        )
+
+        altura = c2.number_input(
+            "Altura (m)",
+            min_value=0.1,
+            value=1.70,
+            step=0.01,
+            format="%.2f"
+        )
+
         ejecutar_imc = st.form_submit_button("Calcular IMC")
 
-        if ejecutar_imc:
-            if not nombre_paciente.strip():
-                st.error("Ingresa el nombre del paciente.")
-            else:
-                try:
-                    resultado = calcular_imc(float(peso), float(altura))
-                    registro = {
-                        "Paciente": nombre_paciente.strip(),
-                        "Peso (kg)": float(peso),
-                        "Altura (m)": float(altura),
-                        "IMC": resultado["imc"],
-                        "Clasificación": resultado["clasificacion"]
-                    }
-                    st.session_state.historial_salud.append(registro)
-                    st.success("Cálculo realizado correctamente.")
-                    st.metric("Índice de Masa Corporal (IMC)", resultado["imc"])
-                    st.write("**Clasificación:**", resultado["clasificacion"])
-                except ValueError as error:
-                    st.error(str(error))
+    if ejecutar_imc:
+        if not nombre_paciente.strip():
+            st.error("Ingresa el nombre del paciente.")
+        else:
+            try:
+                resultado = calcular_imc(float(peso), float(altura))
 
+                registro = {
+                    "Paciente": nombre_paciente.strip(),
+                    "Peso (kg)": float(peso),
+                    "Altura (m)": float(altura),
+                    "IMC": resultado["imc"],
+                    "Clasificación": resultado["clasificacion"]
+                }
+
+                st.session_state.historial_salud.append(registro)
+                st.session_state.ultimo_resultado_imc = registro
+
+                st.success("Cálculo realizado correctamente.")
+
+            except ValueError as error:
+                st.error(str(error))
+
+    # Mostrar último resultado
+    if st.session_state.ultimo_resultado_imc:
+        ultimo = st.session_state.ultimo_resultado_imc
+
+        st.metric(
+            "Índice de Masa Corporal (IMC)",
+            ultimo["IMC"]
+        )
+
+        st.write("**Paciente:**", ultimo["Paciente"])
+        st.write("**Clasificación:**", ultimo["Clasificación"])
+
+    # Mostrar histórico
     if st.session_state.historial_salud:
         st.markdown("### Histórico de resultados")
+
         st.dataframe(
             pd.DataFrame(st.session_state.historial_salud),
             use_container_width=True,
             hide_index=True
         )
+
         if st.button("Limpiar histórico de salud"):
             st.session_state.historial_salud = []
+            st.session_state.ultimo_resultado_imc = None
             st.rerun()
 
 
