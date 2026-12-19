@@ -209,6 +209,54 @@ elif pagina == "Ejercicio 2":
             format_func=lambda i: datos["nombre"][i],
             key="seleccionar_producto_editar"
         )
+
+        categorias = ["Tecnología", "Accesorios", "Oficina", "Otros"]
+
+        with st.form("form_editar_producto"):
+            nuevo_nombre = st.text_input(
+                "Nombre del producto",
+                value=str(datos["nombre"][indice])
+            )
+
+            nueva_categoria = st.selectbox(
+                "Categoría",
+                categorias,
+                index=categorias.index(datos["categoria"][indice])
+            )
+
+            c1, c2 = st.columns(2)
+
+            nuevo_precio = c1.number_input(
+                "Precio unitario (S/)",
+                min_value=0.01,
+                value=float(datos["precio"][indice]),
+                step=1.0
+            )
+
+            nueva_cantidad = c2.number_input(
+                "Cantidad",
+                min_value=1,
+                value=int(datos["cantidad"][indice]),
+                step=1
+            )
+
+            guardar = st.form_submit_button("Guardar cambios")
+
+        if guardar:
+            if nuevo_nombre.strip():
+                datos["nombre"][indice] = nuevo_nombre.strip()
+                datos["categoria"][indice] = nueva_categoria
+                datos["precio"][indice] = float(nuevo_precio)
+                datos["cantidad"][indice] = int(nueva_cantidad)
+                datos["total"][indice] = float(nuevo_precio) * int(nueva_cantidad)
+
+                st.session_state.productos = datos
+
+                st.success("Producto actualizado correctamente.")
+                st.rerun()
+            else:
+                st.error("El nombre del producto no puede estar vacío.")
+
         if st.button("Limpiar productos"):
             st.session_state.productos = {
                 "nombre": np.array([], dtype=str),
@@ -218,6 +266,7 @@ elif pagina == "Ejercicio 2":
                 "total": np.array([], dtype=float)
             }
             st.rerun()
+
     else:
         st.info("Todavía no hay productos registrados.")
 
