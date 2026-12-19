@@ -46,10 +46,18 @@ st.sidebar.caption("Python Fundamentals | Proyecto Aplicado")
 # HOME
 # =============================
 if pagina == "Home":
-    st.title("Proyecto Aplicado – Python Fundamentals")
+    st.title("🐍 Proyecto Aplicado – Python Fundamentals")
     st.subheader("Especialización en Python for Analytics")
     st.markdown("---")
 
+    # Logos institucional y de Python proporcionados por el estudiante
+    logo1, logo2 = st.columns([1, 2])
+    with logo1:
+        st.image("DMC.png", width=180)
+    with logo2:
+        st.image("Python_logo.png", width=300)
+
+    st.markdown("---")
     col1, col2 = st.columns([2, 1])
     with col1:
         st.markdown("### Datos del estudiante")
