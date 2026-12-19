@@ -49,7 +49,7 @@ st.sidebar.caption("Python Fundamentals | Proyecto Aplicado")
 # HOME
 # =============================
 if pagina == "Home":
-    st.title("🐍 Proyecto Aplicado – Python Fundamentals")
+    st.title("Proyecto Aplicado – Python Fundamentals")
     st.subheader("Especialización en Python for Analytics")
     st.markdown("---")
 
